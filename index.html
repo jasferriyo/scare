@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scanning...</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: lime;
+    font-family: monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* scan text */
+#scan {
+    font-size: 20px;
+    text-align: center;
+}
+
+/* progress bar */
+#bar {
+    width: 80%;
+    height: 10px;
+    background: #222;
+    margin-top: 10px;
+}
+#fill {
+    height: 100%;
+    width: 0%;
+    background: lime;
+}
+
+/* virus */
+#virus {
+    display: none;
+    position: absolute;
+    color: red;
+    font-size: 45px;
+    font-weight: bold;
+    text-align: center;
+    animation: shake 0.1s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(3px, 3px); }
+    25% { transform: translate(-3px, -3px); }
+    50% { transform: translate(3px, -3px); }
+    75% { transform: translate(-3px, 3px); }
+    100% { transform: translate(3px, 3px); }
+}
+
+/* flash */
+#flash {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:white;
+    opacity:0;
+}
+
+/* camera */
+video {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 120px;
+    border: 2px solid red;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="scan">
+Scanning device...<br>
+Accessing data...<br><br>
+<div id="bar"><div id="fill"></div></div>
+</div>
+
+<div id="virus">
+⚠️ VIRUS DETECTED ⚠️<br>
+DATA DIAMBIL!!<br>
+HACKING PHONE...
+</div>
+
+<div id="flash"></div>
+
+<audio id="boom" src="boom.mp3" loop></audio>
+<video id="cam" autoplay playsinline></video>
+
+<script>
+
+// fullscreen
+document.documentElement.requestFullscreen?.();
+
+// vibrate start
+navigator.vibrate?.([200,100,200]);
+
+// progress animation
+let fill = document.getElementById("fill");
+let width = 0;
+
+let interval = setInterval(() => {
+    width += 5;
+    fill.style.width = width + "%";
+    if (width >= 100) clearInterval(interval);
+}, 150);
+
+// selepas 3 saat -> BOOM
+setTimeout(() => {
+
+    // flash
+    let flash = document.getElementById("flash");
+    flash.style.opacity = "1";
+    setTimeout(()=> flash.style.opacity="0", 200);
+
+    // tukar screen
+    document.getElementById("scan").style.display = "none";
+    document.getElementById("virus").style.display = "block";
+
+    // bunyi kuat loop
+    let sound = document.getElementById("boom");
+    sound.volume = 1;
+    sound.play();
+
+    // vibrate gila
+    navigator.vibrate?.([500,200,500,200,1000,200,500]);
+
+    // buka kamera
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
+    .then(stream => {
+        let video = document.getElementById("cam");
+        video.srcObject = stream;
+        video.style.display = "block";
+    });
+
+}, 3000);
+
+// redirect last (lagi seram)
+setTimeout(() => {
+    window.location.href = "https://i.imgur.com/8Km9tLL.jpeg";
+}, 8000);
+
+</script>
+
+</body>
+</html>
